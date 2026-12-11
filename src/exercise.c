@@ -11,6 +11,18 @@ static const Exercise exercises[] = {
     {7, "Tricep-Pushdown"}
 };
 
+const Exercise *find_exercise(int id)
+{
+    for(int i = 0; i < 7; i++)
+    {
+        if(exercises[i].id == id)
+        {
+            return &exercises[i];
+        }
+    }
+    return NULL;
+}
+
 void print_exercises(void)
 {
     for(int i = 0; i < 7; i++)

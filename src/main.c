@@ -1,11 +1,7 @@
-#include <stdio.h>
-#include "exercise.h"
+#include "app.h"
 
 int main(void)
 {
-    printf("=== STRENGTH ANALYTICS ===\n\n");
-
-    print_exercises();
-
+    run_app();
     return 0;
 }

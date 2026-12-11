@@ -19,6 +19,7 @@ typedef struct{
 } Exercise;
 
 void print_exercises(void);
+const Exercise *find_exercise(int id);
 
 
 double estimate_1rm(double weight, int reps);
