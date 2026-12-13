@@ -38,21 +38,46 @@ bool bst_contains(ExerciseNode *root, int id)
 {
     if(root == NULL)
     {
-        printf("Value is not in tree!\n");
         return false;
     }
     if(root->Exercise.id == id)
     {
-        printf("Value found!\n");
         return true;
     }
     if(root->Exercise.id > id)
     {
         return bst_contains(root->LC, id);
     }
-    else if(root->Exercise.id < id)
+
+    return bst_contains(root->RC, id);
+
+}
+
+int bst_height(ExerciseNode *root)
+{
+    if(root == NULL)
     {
-        return bst_contains(root->RC, id);
+        return 0;
     }
+    
+    int left = bst_height(root->LC);
+    int right = bst_height(root->RC);
+
+    if(left<right)
+        return 1 + right;
+    else
+        return 1 + left;
+}
+
+int avl_balance_factor(ExerciseNode *root)
+{
+    if(root == NULL)
+    {
+        return 0;
+    }
+    int left = bst_height(root->LC);
+    int right = bst_height(root->RC);
+
+    return left - right;
 
 }
